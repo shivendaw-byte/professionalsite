@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiven Dawda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0B1220;
+      --navy-mid:#101B30;
+      --slate:   #4A7FB5;
+      --red:     #9B2335;
+      --offwhite:#EDF0F4;
+      --muted:   #7A8A9E;
+      --border:  rgba(255,255,255,0.08);
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--offwhite);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 48px;
+      background: linear-gradient(to bottom, rgba(11,18,32,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(4px);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--offwhite);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--offwhite); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(74,127,181,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,127,181,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 20%, transparent 80%);
+    }
+    .hero-glow {
+      position: absolute; top: 20%; left: -10%; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(155,35,53,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--slate);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1.05;
+      color: var(--offwhite);
+      margin-bottom: 28px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--slate);
+    }
+    .cursor {
+      display: inline-block;
+      width: 3px; height: 0.85em;
+      background: var(--red);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1.1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 44px;
+    }
+    .hero-desc strong { color: var(--offwhite); font-weight: 500; }
+
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--slate);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #3d6fa3; transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--offwhite);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 48px; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--offwhite);
+      margin-bottom: 48px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--navy-mid); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      max-width: 960px;
+    }
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-size: 0.975rem;
+    }
+    .about-text p strong { color: var(--offwhite); font-weight: 500; }
+    .about-stats { display: flex; flex-direction: column; gap: 28px; justify-content: center; }
+    .stat-item { border-left: 2px solid var(--red); padding-left: 20px; }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      color: var(--offwhite);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--navy); }
+    .exp-list { max-width: 760px; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0 32px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .exp-item.visible { opacity: 1; transform: translateY(0); }
+    .exp-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      padding-top: 3px;
+      line-height: 1.5;
+    }
+    .exp-org {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+    .exp-role {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--offwhite);
+      margin-bottom: 10px;
+    }
+    .exp-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .exp-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid rgba(155,35,53,0.35);
+      border-radius: 2px;
+      padding: 2px 8px;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--navy-mid); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      max-width: 760px;
+    }
+    .skill-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px 20px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s;
+    }
+    .skill-card.visible { opacity: 1; transform: translateY(0); }
+    .skill-card:hover { border-color: rgba(74,127,181,0.3); }
+    .skill-category {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+    .skill-items {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── CONNECT ── */
+    #connect { background: var(--navy); }
+    .connect-intro {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 52px;
+      line-height: 1.7;
+    }
+    .connect-blocks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 800px;
+      margin-bottom: 60px;
+    }
+    .connect-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px 28px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .connect-card:hover {
+      border-color: rgba(74,127,181,0.4);
+      background: rgba(74,127,181,0.04);
+      transform: translateY(-2px);
+    }
+    .connect-card .icon {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 4px;
+      background: rgba(74,127,181,0.1);
+      margin-bottom: 4px;
+    }
+    .connect-card .icon svg { width: 18px; height: 18px; stroke: var(--slate); fill: none; stroke-width: 1.8; }
+    .connect-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--offwhite);
+    }
+    .connect-card-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .connect-card-arrow {
+      font-size: 0.75rem;
+      color: var(--slate);
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    /* ── BOOK A CALL ── */
+    .booking-wrap {
+      max-width: 760px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.02);
+      padding: 44px 40px;
+      text-align: center;
+    }
+    .booking-wrap h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--offwhite);
+      margin-bottom: 10px;
+    }
+    .booking-wrap p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .booking-wrap .btn-primary svg { stroke: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--offwhite); }
+
+    /* ── FADE IN UTIL ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 100px 24px 60px; }
+      section { padding: 72px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .exp-item { grid-template-columns: 1fr; gap: 6px 0; }
+      .exp-date { padding-top: 0; margin-bottom: 6px; }
+      footer { flex-direction: column; gap: 10px; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, .fade-up, .exp-item, .skill-card { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; }
+      .cursor { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">SD</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">University of Pennsylvania · Class of 2029</div>
+      <h1>Shiven<br><em>Dawda</em><span class="cursor"></span></h1>
+      <p class="hero-desc">
+        <strong>Mathematical Economics & Political Science.</strong> Benjamin Franklin Scholar.
+        Interested in economic consulting, public policy, and the institutions that shape markets and governance.
+      </p>
+      <div class="hero-ctas">
+        <a href="#connect" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Get in touch
+        </a>
+        <a href="#experience" class="btn btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          View experience
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">About me</h2>
+    <div class="about-grid fade-up">
+      <div class="about-text">
+        <p>
+          I'm a rising sophomore at Penn studying <strong>Mathematical Economics and Political Science</strong>,
+          with a focus on the intersection of quantitative analysis and policy. I grew up in Henrico, Virginia
+          and am a Benjamin Franklin Scholar — Penn's interdisciplinary research honors program.
+        </p>
+        <p>
+          My work spans international development consulting, NASA policy research, and student government
+          leadership. This summer I'm doing remote research with a professor at VCU while preparing for
+          sophomore recruiting in economic consulting and public sector roles.
+        </p>
+        <p>
+          I'm drawn to roles where analytical rigor and real-world impact meet — whether that's litigation
+          support at an economic consulting firm, multilateral institutions like the IMF or World Bank,
+          or policy-focused public sector work.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">400+</div>
+          <div class="stat-label">First-years served via Bridge to Math</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2,400+</div>
+          <div class="stat-label">Students represented as Class VP</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">$10K+</div>
+          <div class="stat-label">Secured for Nigerian small businesses</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">Work</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-date">Sep 2025 –<br>Present</div>
+        <div>
+          <div class="exp-org">Penn Student Government</div>
+          <div class="exp-role">VP of Internal Affairs, Class of 2029</div>
+          <p class="exp-desc">Elected by 350+ votes to represent 2,400+ students. Manage a $12K+ budget, coordinate across 10+ university departments, and plan 8 large-scale events per year — driving a 40% increase in class participation.</p>
+          <span class="exp-tag">Leadership</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jun 2023 –<br>Jul 2025</div>
+        <div>
+          <div class="exp-org">Leadership Initiatives</div>
+          <div class="exp-role">International Development Intern</div>
+          <p class="exp-desc">Led a team of 10 in Washington D.C., securing $10K in investments for Nigerian small businesses. A $3.5K grant pitch ranked best of 150 interns and generated 22% ROI with a 200% increase in customer base. Separately developed a university security proposal allocating $14K with a projected 33% improvement in threat detection.</p>
+          <span class="exp-tag">Consulting</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Sep 2022 –<br>Jun 2024</div>
+        <div>
+          <div class="exp-org">NASA · Virginia Space Grant Consortium</div>
+          <div class="exp-role">Project Intern</div>
+          <p class="exp-desc">Researched policy stakeholders and drafted international space policy reports. Co-directed a 60-person team designing a mock crewed Mars mission, presenting findings to NASA Langley judges and 100+ attendees.</p>
+          <span class="exp-tag">Research</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Sep 2025 –<br>Present</div>
+        <div>
+          <div class="exp-org">Wharton Asia Exchange</div>
+          <div class="exp-role">Global Strategy Consultant</div>
+          <p class="exp-desc">Delivered market strategy engagements for Jollibee and NoMatch within a 5-person team, synthesizing competitive analysis on pricing, consumer behavior, and positioning across rival brands.</p>
+          <span class="exp-tag">Strategy</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jan 2026 –<br>Present</div>
+        <div>
+          <div class="exp-org">Bridge to Math · UPenn</div>
+          <div class="exp-role">Vice Director</div>
+          <p class="exp-desc">Scaled operations of a student-run academic program serving 400+ first-years across 6 courses, overseeing resource allocation, summer programming, and faculty partnerships to ensure consistent delivery.</p>
+          <span class="exp-tag">Leadership</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jan 2025 –<br>Present</div>
+        <div>
+          <div class="exp-org">Marcus Roberts-DeLoach Campaign</div>
+          <div class="exp-role">Campaign Intern</div>
+          <p class="exp-desc">Conducted policy research and data analysis for a West Philadelphia campaign serving 200,000+ residents. Canvassed the district, mobilized college students, and managed social media outreach.</p>
+          <span class="exp-tag">Policy</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">Toolkit</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-category">Quantitative</div>
+        <div class="skill-items">Excel · Python · Stata · Statistical Analysis</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">Communication</div>
+        <div class="skill-items">PowerPoint decks · Data storytelling · Public speaking</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">Design</div>
+        <div class="skill-items">Canva · Photoshop · Visual communication</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">Languages</div>
+        <div class="skill-items">English (native) · Gujarati (bilingual) · Spanish (working) · Arabic (elementary)</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">Coursework</div>
+        <div class="skill-items">Linear Algebra · Differential Equations · International Relations · Microeconomics</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">Interests</div>
+        <div class="skill-items">Behavioral economics · Policy analysis · Geography · Chess</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section id="connect">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's connect</h2>
+    <p class="connect-intro fade-up">
+      Whether you're open to a quick coffee chat, want to share advice on consulting or public sector careers,
+      or have an opportunity worth discussing — I'd love to hear from you.
+    </p>
+
+    <div class="connect-blocks fade-up">
+
+      <!-- LinkedIn -->
+      <a href="https://linkedin.com/in/sdawda" target="_blank" rel="noopener" class="connect-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div class="connect-card-title">LinkedIn</div>
+        <div class="connect-card-desc">Connect, message, or just take a look at what I've been up to.</div>
+        <div class="connect-card-arrow">linkedin.com/in/sdawda →</div>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/shivendaw-byte" target="_blank" rel="noopener" class="connect-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </div>
+        <div class="connect-card-title">GitHub</div>
+        <div class="connect-card-desc">See projects, scripts, and work in progress.</div>
+        <div class="connect-card-arrow">github.com/shivendaw-byte →</div>
+      </a>
+
+      <!-- Substack -->
+      <a href="https://shivendawda.substack.com" target="_blank" rel="noopener" class="connect-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v3H4z"/><path d="M4 9h16v11l-8-4-8 4z"/></svg>
+        </div>
+        <div class="connect-card-title">Substack</div>
+        <div class="connect-card-desc">Read my writing on economics, policy, and ideas worth thinking about.</div>
+        <div class="connect-card-arrow">Read on Substack →</div>
+      </a>
+
+      <!-- Email -->
+      <a href="mailto:sdawda@sas.upenn.edu" class="connect-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="connect-card-title">Email</div>
+        <div class="connect-card-desc">Quickest way to reach me directly.</div>
+        <div class="connect-card-arrow">sdawda@sas.upenn.edu →</div>
+      </a>
+
+    </div>
+
+    <!-- BOOK A CALL -->
+    <div class="section-label" style="margin-bottom:16px;">Book a call</div>
+    <div class="booking-wrap fade-up">
+      <h3>Schedule a conversation</h3>
+      <p>Pick a time that works for you — I'm always happy to chat about consulting, policy, or anything in between.</p>
+      <a href="https://calendar.app.google/kiuDwF4UDDZcJ5zA6" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Find a time
+      </a>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Shiven Dawda · Philadelphia, PA</span>
+    <span>
+      <a href="https://linkedin.com/in/sdawda" target="_blank" rel="noopener">LinkedIn</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:sdawda@sas.upenn.edu">sdawda@sas.upenn.edu</a>
+    </span>
+  </footer>
+
+  <script>
+    // Scroll-triggered reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.exp-item, .skill-card, .fade-up').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 6) * 0.08}s`;
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
